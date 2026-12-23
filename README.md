@@ -98,21 +98,41 @@ priceFactors.put(type, priceFactors.get(type) * adjustment);
 
 ![市场情报显示效果](docs/images/market-info.png)
 
+## 项目结构
+
+```
+.
+├── src/
+│   ├── com/company/        # 全部 Java 源码（package com.company）
+│   │   ├── GameWin.java    # 主类，包含 main 方法
+│   │   ├── Bg.java
+│   │   ├── Line.java
+│   │   ├── Object.java
+│   │   ├── Gold.java       # 含 GoldMini、GoldPlus 内部类
+│   │   ├── Diamond.java
+│   │   ├── Rock.java
+│   │   └── MarketSystem.java
+│   └── META-INF/MANIFEST.MF
+├── imgs/                   # 游戏图片素材（相对路径加载）
+└── docs/images/            # 本文档使用的方法与运行截图
+```
+
 ## 运行方式
 
-本项目为 Java 桌面 GUI 应用，无需数据库或网络服务：
+本项目为 Java 桌面 GUI 应用，无需数据库或网络服务，仅依赖 JDK 标准库。
 
-1. 使用 JDK（建议 JDK 8 及以上）与任意 Java IDE（IntelliJ IDEA、Eclipse 等）导入源码。
-2. 编译全部 `.java` 源文件。
-3. 运行包含主方法的主类 `GameWin` 启动游戏窗口。
-4. 游戏过程中点击鼠标释放钩爪，按界面提示完成关卡目标，并在商店中购买道具。
-
-若所有类位于默认包下，也可在源码目录执行：
+**命令行编译运行**（在项目根目录执行，确保工作目录能读取 `imgs/` 下的相对路径资源）：
 
 ```bash
-javac *.java
-java GameWin
+javac -encoding UTF-8 -d out src/com/company/*.java
+java -cp out com.company.GameWin
 ```
+
+**使用 IntelliJ IDEA**：将本目录作为项目打开，把 `src` 设为 Sources Root，运行主类 `com.company.GameWin`（工作目录设为项目根目录）。
+
+游戏过程中点击鼠标释放钩爪，按界面提示完成关卡目标，并在商店中购买道具。
+
+> 注意：源码中 `Bg.java` 还引用了 `imgs/selection_box.png`（市场情报选择框），但该图片未包含在原始工程素材中；缺失时界面选择框不会显示，不影响主要玩法。可自行补齐同名图片。
 
 ## 课程设计任务对照
 
